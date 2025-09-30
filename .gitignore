@@ -12,3 +12,5 @@ FaceAntiSpoofing.ipynb
 __init.py__
 *.ipynb_checkpoints
 venv/
+encodings.pkl
+profiles/

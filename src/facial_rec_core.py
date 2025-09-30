@@ -71,10 +71,14 @@ def append_attendance(name):
 def add_user_to_csv(name, profile_path):
     ensure_users_csv()
     df = pd.read_csv(USERS_CSV)
+
+    # Store a relative path for web access, e.g., 'profiles/user.jpg'
+    web_path = os.path.join('profiles', os.path.basename(profile_path)).replace("\\", "/")
+
     if (df["name"] == name).any():
-        df.loc[df["name"] == name, "profile_image"] = profile_path
+        df.loc[df["name"] == name, "profile_image"] = web_path
     else:
-        df = pd.concat([df, pd.DataFrame([{"name": name, "profile_image": profile_path}])], ignore_index=True)
+        df = pd.concat([df, pd.DataFrame([{"name": name, "profile_image": web_path}])], ignore_index=True)
     df.to_csv(USERS_CSV, index=False)
 
 def _preprocess_for_antispoof(img_rgb, size=(128, 128)):

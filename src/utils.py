@@ -33,7 +33,7 @@ class VideoStream:
         if not self.cap.isOpened():
             raise RuntimeError("Cannot open webcam.")
         self.running = True
-        self.thread = threading.Thread(target=self._reader, daemon=True)
+        self.thread = threading.Thread(target=self._reader, daemon=.True)
         self.thread.start()
 
     def _reader(self):

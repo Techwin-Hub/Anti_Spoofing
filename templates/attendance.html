@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Attendance Log{% endblock %}
+{% block content %}
+<div class="attendance-container">
+    <h2>Attendance Log</h2>
+    <a href="{{ url_for('admin') }}">← Back to Admin</a>
+    <table id="attendance-table">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {# Data will be loaded dynamically via JS #}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
